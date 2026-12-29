@@ -1,0 +1,5 @@
+streamlit>=1.40
+
+# Needed only when USE_REAL_MODEL = True in app.py
+torch
+transformers
