@@ -147,8 +147,16 @@ def analyze_text(text: str) -> dict:
     sentences = [s for _, s in pairs]
 
     if USE_REAL_MODEL:
-        sent_scores = _model_scores(sentences)
+        # Occlusion: how much does the overall score change when each sentence is removed?
+        # Scoring sentences alone fails because the model rates any short text as human.
         overall = _model_scores([text])[0]
+        if len(sentences) < 2:
+            sent_scores = [overall] * len(sentences)
+        else:
+            without = [" ".join(sentences[:i] + sentences[i + 1:]) for i in range(len(sentences))]
+            drops = [overall - p for p in _model_scores(without)]
+            mean_drop = sum(drops) / len(drops)  # cancels the "shorter text looks more human" effect
+            sent_scores = [min(max(overall + (d - mean_drop), 0.0), 1.0) for d in drops]
     else:
         time.sleep(0.6)  # lets the loading state show while using mock scores
         sent_scores = [_mock_sentence_score(s) for s in sentences]
