@@ -17,7 +17,7 @@ import streamlit as st
 # Settings
 # ---------------------------------------------------------------------------
 USE_REAL_MODEL = True                  # True = use your fine-tuned DistilBERT
-MODEL_DIR = "models/distilbert_detector"
+MODEL_DIR = "models/distilbert_detector" if Path("models/distilbert_detector").exists() else "Derivative2005/ai-text-detector-distilbert"
 MAX_LEN = 256
 MIN_WORDS = 50
 MAX_CHARS = 20_000
