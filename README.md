@@ -1,5 +1,7 @@
 # Who Wrote This? An AI-Text Detector, and Where It Fails
 
+**[Live demo](https://ai-text-detector-ak.streamlit.app/)** · **[Model on Hugging Face](https://huggingface.co/Derivative2005/ai-text-detector-distilbert)**
+
 A detector that estimates whether a text was written by a human or by ChatGPT, built twice: once with classic ML (TF-IDF + logistic regression) and once by fine-tuning a transformer (DistilBERT) in PyTorch.
 
 The detector scores **0.9995 AUC** on unseen answers. The more interesting part of the project is testing **who it wrongly accuses**.
@@ -155,7 +157,7 @@ pip install -r requirements.txt
 pip install pandas scikit-learn matplotlib seaborn tqdm datasets huggingface_hub jupyter
 ```
 
-The trained model (268 MB) isn't stored in this repo. To create it, run `notebooks/04_distilbert.ipynb` (about 7 minutes on Apple silicon), which saves it to `models/distilbert_detector/`. Then:
+The trained model (268 MB) is hosted on [Hugging Face](https://huggingface.co/Derivative2005/ai-text-detector-distilbert), and the app downloads it automatically on first run. To train it yourself instead, run `notebooks/04_distilbert.ipynb` (about 7 minutes on Apple silicon). Then:
 
 ```bash
 streamlit run app.py
